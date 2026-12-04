@@ -1,0 +1,12 @@
+{
+  "alias_version": "0815-v1",
+  "scope": {
+    "issue": "0815",
+    "customer": "example-customer"
+  },
+  "approved_by": "business-owner@example.com",
+  "approved_at": "2026-08-01T00:00:00Z",
+  "package_units": {
+    "個": "pack"
+  }
+}

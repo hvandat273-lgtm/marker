@@ -1,0 +1,6 @@
+# Build offline bằng mã nguồn thư viện đã kèm trong vendor/: máy khách không cần mạng.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

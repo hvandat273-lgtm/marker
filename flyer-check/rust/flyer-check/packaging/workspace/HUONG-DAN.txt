@@ -1,0 +1,86 @@
+KIEM TRA TO ROI — CHAY THANG, KHONG CAN CAI DAT
+===============================================
+
+Thu muc nay vua la chuong trinh vua la cho lam viec. Da co san chuong trinh Flyer Check va Java
+ben trong, khong can cai them gi.
+
+Chuan bi mot lan
+----------------
+
+1. Giai nen file zip ra o dia bat ky, vi du:
+     C:\FlyerCheck-work
+   Giai nen NGUYEN THU MUC, khong tach le cac thu muc con.
+
+2. Cai VSCode va tien ich AI ban dung:
+     - Claude: tien ich "Claude Code"
+     - ChatGPT: tien ich "Codex" hoac "ChatGPT"
+   Dang nhap tai khoan cua ban.
+
+3. Mo thu muc nay bang VSCode:  File > Open Folder
+   AI se tu doc CLAUDE.md (hoac AGENTS.md) va biet cach chay.
+
+4. Chay thu mot lan:  nhay dup check-environment.cmd
+   Phai thay 3 dong [OK]. Neu Windows canh bao, bam More info > Run anyway.
+
+Moi lan kiem tra
+----------------
+
+1. Chep file vao thu muc "du-lieu":
+     - Tat ca file List cua cung mot ky:  1003号YO....pdf
+     - Hai mat to roi:                    1003_A_....pdf va 1003_B_....pdf
+
+2. Mo khung chat AI trong VSCode, go:
+
+     kiem tra to roi theo nghiep vu @prompts/PROMPT-flyer-business-check.md
+
+   Lam viec bang tieng Nhat thi dung ban tieng Nhat:
+
+     業務チェック @prompts/PROMPT-チラシ業務総合チェック.md
+
+3. AI tu chay, tu doc to roi, ghi ket qua vao thu muc "ket-qua".
+
+Doc ket qua
+-----------
+
+Trong ket-qua\<ky>-AB-<ngay>-<so thu tu>:
+
+  reports\     bao cao Markdown: muc 1,2,2b,3,4,5
+  crops\       anh cat tung vung nghi van
+  debug\       file JSON noi bo
+
+Khong dung AI cung chay duoc
+----------------------------
+
+Go "cmd" vao thanh dia chi cua thu muc nay, roi chay:
+
+  flyer-check.cmd --output-dir "ket-qua\1003-AB" ^
+    check --combined-report --face A --edition "毎日来店型版" --issue 1003 ^
+    --proof-file "du-lieu\1003_A_毎日来店型版_色校_検01.pdf" ^
+    --companion-proof "du-lieu\1003_B_毎日来店型版_色校_検01.pdf" ^
+    --list-file "du-lieu\1003号YO202608241200.pdf" ^
+    --provided-list-required --debug-json --lang vi
+
+Lap --list-file cho TUNG file List cua ky do.
+Bao cao van du cac muc, chi thieu cac dong "AI kiem chung".
+
+Cac cau hoi khac co the nho AI
+------------------------------
+
+  gia san pham <ten> ky 1003 la bao nhieu, con hieu luc khong
+  kiem san pham thieu va o thieu anh @prompts/PROMPT-check-missing-products-in-flyers.md
+
+Muon hieu nghiep vu he thong dang kiem nhung gi
+-----------------------------------------------
+
+Doc file NGHIEP-VU.md o ngay thu muc goc: giai thich 6 muc cua bao cao, y nghia
+tung mau, cac luat nghiep vu dang ap dung, va thu tu nen xem khi soat.
+
+Luu y
+-----
+
+- Kho du lieu List nam o %LOCALAPPDATA%\FlyerCheck\store, ngoai thu muc nay.
+  Xoa hoac chep lai thu muc nay khong lam mat du lieu ky truoc.
+- Nap List ky moi thi toan bo san pham ky cu bi thay bang ky moi.
+- Kho chi luu thong tin tu file List, khong luu gi doc tu to roi.
+- Chi lam viec trong "du-lieu" va "ket-qua". Khong sua "prompts", "app", "lib",
+  "runtime" va flyer-check.cmd.

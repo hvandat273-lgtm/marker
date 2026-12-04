@@ -1,0 +1,19 @@
+# Bản build / thư viện tải về
+node_modules/
+target/
+target-dev/
+target-staging/
+dist/
+dist-desktop/
+__pycache__/
+.venv/
+*.exe
+*.log
+
+# Dữ liệu khách hàng, kết quả, bí mật: không bao giờ đưa lên
+data/
+*.pdf
+*.xlsx
+.env
+.env.*
+share-auth.txt

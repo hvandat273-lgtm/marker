@@ -1,0 +1,62 @@
+{
+  "name": "flyer-check-ui",
+  "productName": "Marker",
+  "version": "0.6.0",
+  "description": "Giao diện chat kiểm tra tờ rơi, chạy Claude Code CLI trên thư mục flyer-check",
+  "author": "Marker",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "start": "node server/src/cli.mjs --open",
+    "desktop": "electron .",
+    "build:client": "npm --prefix client run build",
+    "dist": "npm run build:client && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.285"
+  },
+  "devDependencies": {
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "local.flyercheck.ui",
+    "productName": "Marker",
+    "asar": false,
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "desktop/build"
+    },
+    "files": [
+      "desktop/**",
+      "server/src/**",
+      "shared/**",
+      "client/dist/**",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Marker",
+      "artifactName": "Marker-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false,
+      "include": "desktop/build/installer.nsh"
+    }
+  }
+}

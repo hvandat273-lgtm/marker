@@ -1,0 +1,507 @@
+/* ---------- sidebar nav ---------- */
+.side-nav { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px 8px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: 10px;
+  background: transparent; font-weight: 500; text-align: left;
+}
+.nav-item:hover { background: var(--hover); }
+.nav-item.active { background: var(--surface-2); }
+.nav-icon { display: inline-grid; place-items: center; width: 26px; height: 26px; color: var(--muted); }
+.conv-link { display: flex; align-items: center; gap: 6px; }
+.conv-link > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-proj { color: var(--accent); flex: none; }
+.conv-text { display: flex; flex-direction: column; min-width: 0; }
+.conv-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-date { font-size: 11.5px; color: var(--faint); }
+
+/* ---------- menus (model, prompt) ---------- */
+.popover-anchor { position: relative; }
+.menu {
+  position: absolute; bottom: calc(100% + 6px); z-index: 30; width: 290px; max-height: min(420px, 60vh); overflow-y: auto;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+}
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu-right { right: 0; }
+.menu-left { left: 0; }
+.menu-wide { width: min(400px, calc(100vw - 48px)); }
+.welcome .menu { bottom: auto; top: calc(100% + 6px); }
+.menu button {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%;
+  padding: 8px 34px 8px 10px; border: 0; border-radius: 9px; background: transparent; text-align: left;
+}
+.menu button:hover, .menu button.active { background: var(--hover); }
+.menu-title { padding: 6px 10px 4px; font-size: 12px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.menu-empty { padding: 6px 10px; margin: 0; font-size: 13px; color: var(--muted); }
+.menu-name { font-size: 14px; font-weight: 500; }
+.menu-hint { font-size: 12.5px; color: var(--muted); }
+.menu-hint.mono { font-family: var(--mono); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.menu-check { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+.menu .menu-toggle { flex-direction: row; align-items: center; gap: 4px; padding: 6px 10px; font-size: 13px; color: var(--muted); }
+
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; border: 1px solid var(--border);
+  border-radius: 9px; background: transparent; color: var(--muted); font-size: 13.5px;
+}
+.chip-btn:hover { background: var(--hover); color: var(--text); }
+.lang-toggle { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--hover); }
+.lang-toggle button {
+  min-width: 34px; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+}
+.lang-toggle button.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+.composer-bar { flex-wrap: wrap; row-gap: 6px; }
+
+/* ---------- topbar ---------- */
+.topbar-title { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.crumb { border: 0; background: none; padding: 2px 4px; border-radius: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.crumb:hover { background: var(--hover); color: var(--text); }
+.crumb-sep { color: var(--faint); }
+.crumb-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 14px; }
+.project-select {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 4px 8px; border: 1px solid var(--border);
+  border-radius: 9px; color: var(--muted); font-size: 13px;
+}
+.project-select select { border: 0; background: transparent; color: var(--text); font: inherit; max-width: 180px; outline: none; }
+.project-select select option { background: var(--surface); }
+
+/* ---------- pages (projects) ---------- */
+.page { flex: 1; overflow-y: auto; }
+.page-inner { width: min(1100px, 100%); margin: 0 auto; padding: 12px 24px 40px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.page-title { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.01em; }
+.page-title .icon { color: var(--accent); }
+.page-title.editable { cursor: text; border-radius: 8px; }
+.page-title.editable:hover { background: var(--hover); }
+.title-edit { width: 100%; font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); padding: 2px 6px; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.empty-note { color: var(--muted); font-size: 14px; }
+.project-form { display: flex; flex-direction: column; gap: 10px; padding: 16px; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.project-form input, .project-form textarea, .desc-edit {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); outline: none; resize: vertical;
+}
+.project-form input:focus, .project-form textarea:focus, .desc-edit:focus { border-color: var(--accent); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.project-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px; min-height: 120px; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.project-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+.project-card-name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; }
+.project-card-name .icon { color: var(--accent); }
+.project-card-desc { color: var(--muted); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.project-card-meta { margin-top: auto; color: var(--faint); font-size: 12px; }
+
+.project-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.project-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.back-link { align-self: flex-start; }
+.back-link .flip { transform: rotate(180deg); }
+.project-desc { margin: 0 0 6px; color: var(--muted); white-space: pre-wrap; cursor: text; border-radius: 8px; padding: 2px 4px; }
+.project-desc:hover { background: var(--hover); }
+.project-desc.placeholder { color: var(--faint); font-style: italic; }
+.section-title { display: flex; align-items: center; gap: 8px; margin: 18px 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.section-title .count { font-weight: 500; color: var(--faint); }
+.chat-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.chat-list:empty { display: none; }
+.chat-list li + li { border-top: 1px solid var(--border); }
+.chat-list button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 14px; border: 0; background: var(--surface); text-align: left; }
+.chat-list button:hover { background: var(--hover); }
+.chat-list-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-list-date { flex: none; color: var(--faint); font-size: 12.5px; }
+.link-btn.danger { color: var(--danger); margin-top: 18px; }
+
+.project-files { position: sticky; top: 0; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); max-height: calc(100vh - 90px); overflow-y: auto; }
+.files-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.files-head .section-title { margin: 0; }
+.report-group { margin-top: 12px; }
+.report-group-name { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-item { display: flex; align-items: center; gap: 2px; border-radius: 9px; }
+.report-item:hover { background: var(--hover); }
+.report-item .icon-btn { opacity: 0; }
+.report-item:hover .icon-btn, .report-item .icon-btn:focus-visible { opacity: 1; }
+.report-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 7px 8px; border: 0; background: none; text-align: left; }
+.report-open .icon { grid-row: span 2; margin-top: 2px; color: var(--accent); }
+.report-name { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-meta { font-size: 11.5px; color: var(--faint); }
+
+@media (max-width: 960px) {
+  .project-layout { grid-template-columns: 1fr; }
+  .project-files { position: static; max-height: none; }
+}
+@media (max-width: 860px) {
+  .page-inner { padding: 8px 16px 32px; }
+  .project-select select { max-width: 110px; }
+}
+
+/* ---------- effort ---------- */
+.model-effort { padding: 1px 6px; border-radius: 6px; background: var(--hover); color: var(--muted); font-size: 12px; }
+.effort-block { margin-top: 4px; padding: 6px 4px 4px; border-top: 1px solid var(--border); }
+.effort-seg { display: flex; gap: 2px; margin: 2px 6px 0; padding: 2px; border-radius: 9px; background: var(--hover); }
+.menu .effort-seg button {
+  flex: 1; align-items: center; padding: 6px 4px; border-radius: 7px; color: var(--muted); font-size: 13px; font-weight: 600;
+}
+.menu .effort-seg button.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+.effort-hint { margin: 6px 10px 2px; font-size: 12px; color: var(--faint); }
+
+/* ---------- auto-approve ---------- */
+.auto-toggle.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--accent); background: var(--accent-soft); }
+.auto-toggle.on:hover { color: var(--accent); }
+
+/* ---------- vùng kết quả rộng + bảng có đường kẻ cột ---------- */
+.chat { width: min(1280px, 100%); padding-left: 24px; padding-right: 24px; }
+.composer-dock > * { width: min(960px, 100%); }
+.markdown { font-size: 16px; }
+.markdown p, .markdown ul, .markdown ol, .markdown blockquote, .markdown h1, .markdown h2, .markdown h3, .markdown h4 { max-width: 900px; }
+/* Bảng vừa khung chat, chữ dài xuống dòng trong ô để thấy hết cột không cần kéo ngang (người dùng 2026-10-16).
+   `break-word` không bẻ vụn mã/日付 ngắn khi còn chỗ; chỉ bảng quá nhiều cột mới còn cuộn ngang. */
+.markdown table { width: 100%; }
+.markdown th, .markdown td { min-width: 56px; overflow-wrap: break-word; word-break: normal; }
+.markdown th, .markdown td { white-space: normal; }
+.markdown td .nobr { white-space: nowrap; }
+.markdown th + th, .markdown td + td { border-left: 1px solid var(--border); }
+.markdown thead th { border-bottom: 1px solid var(--border-strong); position: sticky; top: 0; }
+.markdown tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.markdown tbody tr:hover td { background: var(--hover); }
+.table-wrap { max-width: 100%; }
+.modal .markdown p, .modal .markdown ul, .modal .markdown ol { max-width: none; }
+
+/* ---------- project: thư mục kết quả ---------- */
+.project-layout { grid-template-columns: minmax(0, 1fr) 400px; }
+.files-head-gap { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+.job-list { margin-top: 8px; }
+.job-list .report-open .icon { color: var(--accent); }
+/* Tiêu đề mục bấm để thu gọn / mở rộng (Thư mục kết quả). Mũi tên xuống = đang mở, sang phải = đã thu gọn. */
+.section-toggle { gap: 6px; padding: 2px 4px 2px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.section-toggle:hover { color: var(--text); }
+.section-toggle .icon { flex: none; transition: transform 0.15s; }
+.section-toggle .icon.rot-90 { transform: rotate(-90deg); }
+/* Lịch sử List đã nạp */
+.files-head-lists .btn .icon { color: var(--accent); }
+.list-history-summary { margin: 10px 0 8px; font-size: 13.5px; font-weight: 600; }
+.list-history-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+.list-history { width: 100%; border-collapse: collapse; font-size: 13px; }
+.list-history th, .list-history td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.list-history th { background: var(--surface-2); color: var(--muted); font-weight: 600; position: sticky; top: 0; }
+.list-history tbody tr:last-child td { border-bottom: 0; }
+.list-history tbody tr:hover td { background: var(--hover); }
+.list-history .num { text-align: right; font-variant-numeric: tabular-nums; }
+.list-history .nowrap { white-space: nowrap; }
+.list-history-marks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.list-history-marks li { display: flex; flex-direction: column; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; }
+.list-history-marks .report-name { white-space: normal; overflow-wrap: anywhere; }
+.list-history-marks .report-meta { overflow-wrap: anywhere; }
+.list-history-page { max-width: 880px; display: flex; flex-direction: column; gap: 10px; }
+.list-history-issues tbody tr { cursor: pointer; }
+/* Lịch sử List 万代 (theo tuần). */
+.slh-tag { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.slh-tag .section-title { display: flex; align-items: baseline; gap: 8px; }
+.slh-sub { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.slh-warn { color: #b45309; font-weight: 600; }
+.slh-name { overflow-wrap: anywhere; min-width: 180px; }
+.slh-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.slh-status { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.slh-status-base, .slh-status-applied { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+.slh-status-pending { background: rgba(217, 119, 6, 0.14); color: #b45309; }
+.slh-superseded td { color: var(--faint); }
+.slh-chip { display: inline-block; margin: 1px 6px 1px 0; padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.slh-chip.warn { border-color: #d97706; color: #b45309; }
+.list-history-issues .link-btn { padding: 0; color: var(--accent); font-size: 13.5px; font-weight: 600; }
+.folder-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.folder-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
+.folder-list .icon { color: var(--accent); flex: none; }
+.folder-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.folder-name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-meta { font-size: 12px; color: var(--faint); }
+.modal .job-card { border: 0; padding: 0; background: none; }
+
+/* Nút VI/JA trên thanh trên cùng (chỉ đổi ngôn ngữ giao diện) */
+.topbar .lang-toggle { flex: none; margin-left: 4px; }
+
+/* ---------- tài khoản: đăng nhập, đổi mật khẩu ---------- */
+.auth-page { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); }
+.auth-lang { position: absolute; top: 14px; right: 16px; }
+.auth-card {
+  display: flex; flex-direction: column; gap: 14px; width: min(400px, 100%); padding: 28px 28px 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.auth-title { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-family: var(--serif); font-weight: 400; font-size: 24px; }
+.auth-hint { margin: -4px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
+.field input, .field select {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: 14px var(--font); outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.form-error { margin: 0; padding: 8px 10px; border-radius: 9px; background: var(--danger-soft); color: var(--danger); font-size: 13px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.auth-card > .btn.primary { justify-content: center; padding: 10px; }
+
+/* khối tài khoản cuối thanh bên */
+.account { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 6px; border-top: 1px solid var(--border); }
+.account-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; font-weight: 600; }
+.account-avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+.account-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-left: 28px; }
+.account-actions .link-btn.active { color: var(--accent); }
+
+/* ---------- trang quản trị ---------- */
+.seg-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 16px; border-radius: 11px; background: var(--hover); }
+.seg-tabs button { padding: 6px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 13.5px var(--font); }
+.seg-tabs button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.seg-tabs.small { margin-bottom: 0; }
+.seg-tabs.small button { padding: 4px 11px; font-size: 13px; }
+.admin-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.admin-form .form-actions { grid-column: 1 / -1; }
+.admin-notice { margin: 0 0 12px; }
+.pw-box {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 14px; margin-bottom: 14px;
+  border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft);
+}
+.pw-box > div { flex: 1 1 220px; }
+.pw-hint { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.pw-value { padding: 6px 10px; border-radius: 8px; background: var(--surface); font: 600 16px var(--mono); letter-spacing: 0.04em; user-select: all; }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); }
+.muted { color: var(--faint); font-weight: 400; }
+.usage-note { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; white-space: nowrap; }
+.data-table th { background: var(--surface-2); font-weight: 600; font-size: 12.5px; color: var(--muted); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tfoot td { border-top: 1px solid var(--border-strong); border-bottom: 0; background: var(--surface-2); }
+.data-table th.sortable { cursor: pointer; user-select: none; }
+.data-table th.sortable:hover { color: var(--text); }
+.data-table tr.clickable { cursor: pointer; }
+.data-table tr.clickable:hover td, .data-table tr.open td { background: var(--hover); }
+.data-table .row-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.data-table .row-actions .btn { padding: 4px 10px; font-size: 12.5px; }
+.data-table.compact th, .data-table.compact td { padding: 5px 8px; font-size: 12.5px; }
+.row-caret { margin-right: 6px; vertical-align: -2px; transition: transform 0.15s; }
+.row-caret.open { transform: rotate(90deg); }
+.detail-row > td { padding: 4px 14px 16px; background: var(--bg); white-space: normal; }
+.usage-detail .section-title { margin: 12px 0 6px; }
+.usage-detail .data-table { border: 1px solid var(--border); border-radius: 8px; }
+
+/* ---------- 掲載商品リスト (list-alloc): bảng và màu giống file Excel (CONTRACT §4) ---------- */
+/* Màu dòng như Excel: 追加 E2EFDA, 変更 FFF2CC, 削除 F2F2F2; thanh mục 1F4E78 (削除 595959); hàng tên cột DDEBF7.
+   Chế độ tối dùng tông trầm cùng màu để chữ sáng vẫn đọc được. */
+:root {
+  --la-add: #e2efda;
+  --la-change: #fff2cc;
+  --la-del: #f2f2f2;
+  --la-head: #ddebf7;
+  --la-bar: #1f4e78;
+  --la-bar-del: #595959;
+  --la-grid: #bfbfbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --la-add: #32452b;
+    --la-change: #4d4120;
+    --la-del: #3c3c3a;
+    --la-head: #263c52;
+    --la-bar: #1f4e78;
+    --la-bar-del: #595959;
+    --la-grid: #5a5a54;
+  }
+}
+:root[data-theme='dark'] {
+  --la-add: #32452b;
+  --la-change: #4d4120;
+  --la-del: #3c3c3a;
+  --la-head: #263c52;
+  --la-bar: #1f4e78;
+  --la-bar-del: #595959;
+  --la-grid: #5a5a54;
+}
+/* Trang dạng ô chat (người dùng 2026-10-27): dùng lại .welcome / .chat / .composer / .file-chip của chat. */
+.la-composer-line { min-height: 28px; padding: 4px 2px; font-size: 15.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+/* Nút 「Lượt mới」 / 「Các lượt trước」 ở thanh trên (như hội thoại mới của chat). */
+.la-top-btn { flex: none; height: 32px; }
+.la-composer-line.clickable { cursor: pointer; }
+.la-composer-line.placeholder { color: var(--faint); }
+.la-composer-line.warn { color: var(--warn); }
+/* Chip file List Excel .xlsx (v3, ô soạn và bong bóng người dùng): chữ 「XLSX」 màu xanh để khác chip PDF. */
+.file-chip-icon.la-xlsx { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.la-notes { display: flex; flex-direction: column; gap: 2px; }
+.la-notes .la-hint { margin: 0; }
+.la-hint { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.la-hint strong { color: var(--text); font-weight: 600; }
+.la-hint.warn { color: var(--warn); }
+.msg-error .la-retry { flex: none; margin-left: auto; padding: 3px 10px; font-size: 13px; }
+/* Cột chat của 掲載商品リスト rộng hết vùng nội dung (bảng 10 cột; người dùng 2026-11-09: xem được toàn bộ dữ liệu). */
+.chat.la-chat { width: 100%; }
+/* Thẻ kết quả trong cột chat: bảng dài cuộn ngang trong thẻ, không làm vỡ cột. */
+.la-card { min-width: 0; padding: 14px 16px 4px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.la-card > .la-hint { margin: 0 0 12px; }
+.la-files { margin: -6px 0 12px; color: var(--muted); font-size: 13px; }
+.la-files summary { width: fit-content; cursor: pointer; }
+.la-files summary:hover { color: var(--text); }
+.la-files ul { max-height: 180px; overflow-y: auto; margin: 6px 0 0; padding-left: 20px; }
+.la-files li { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .la-card { padding: 10px 10px 2px; }
+}
+@media (max-width: 480px) {
+  .la-top-btn > span { display: none; }
+  /* 3 tab bản trên một hàng, cuộn ngang khi chật (không xếp dọc chiếm chỗ của bảng). */
+  .la-card .la-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .la-card .la-tabs button { flex: none; }
+}
+.la-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 14px; color: var(--muted); font-size: 13.5px; }
+.la-meta strong { color: var(--text); font-size: 15.5px; }
+.la-meta .la-download { margin-left: auto; }
+/* Các file của lượt (result.json `inputs`): file đã dùng, file không dùng, file có thể thiếu trang. */
+.la-inputs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font-size: 13.5px; }
+.la-inputs ul { margin: 2px 0 0; padding-left: 20px; color: var(--muted); }
+.la-inputs li { overflow-wrap: anywhere; }
+.la-inputs-head { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.la-inputs-head strong { font-weight: 600; }
+.la-inputs-head strong.warn { color: var(--warn); }
+.la-inputs-latest { color: var(--muted); font-size: 12.5px; }
+.la-inputs-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.la-inputs-label.warn { color: var(--warn); }
+.la-inputs-more summary { width: fit-content; cursor: pointer; }
+.la-inputs-more summary:hover strong { color: var(--accent); }
+.la-inputs-more ul { max-height: 180px; overflow-y: auto; }
+/* Thanh bên: tiêu đề vùng lịch sử của trang 掲載商品リスト (trên các nhóm ngày). */
+.conv-group.la-sessions-head { margin-top: 6px; color: var(--muted); font-weight: 600; }
+.la-tabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.la-tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.la-tab-name { font-weight: 600; }
+.la-tab-counts { font-size: 11.5px; color: var(--faint); }
+.la-title { margin: 2px 0 6px; font-size: 17px; font-weight: 700; }
+.la-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+.la-chip { min-width: 72px; padding: 2px 10px; border: 1px solid var(--la-grid); color: var(--text); text-align: center; }
+.la-chip.la-add, .la-table tr.la-add td { background: var(--la-add); }
+.la-chip.la-change, .la-table tr.la-change td { background: var(--la-change); }
+.la-chip.la-del, .la-table tr.la-del td { background: var(--la-del); }
+.la-section { margin-bottom: 18px; }
+.la-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px; background: var(--la-bar); color: #fff; font-size: 14px; font-weight: 700; }
+.la-bar.del { background: var(--la-bar-del); }
+.la-bar-count { font-size: 12.5px; font-weight: 500; opacity: 0.8; }
+.la-wrap { overflow-x: auto; }
+.la-table { width: 100%; min-width: 860px; border-collapse: collapse; table-layout: fixed; color: var(--text); font-size: 13px; line-height: 1.45; }
+.la-table th, .la-table td { padding: 4px 8px; border: 1px solid var(--la-grid); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.la-table th { background: var(--la-head); font-weight: 700; white-space: nowrap; }
+.la-table td.no { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Cột 「リスト（ファイル・ページ）」: ngắt dòng theo chữ (sau 「・」), không ngắt giữa tên file. */
+.la-table td.src { overflow-wrap: normal; word-break: normal; font-size: 12.5px; }
+/* Độ rộng cột theo tỉ lệ Excel (A14 B12 C22 D12 E48 F34; 金額 rộng thêm cho giá nhiều mức); hai cột mã và cột リスト
+   cố định để tên cột không tràn khi màn hình hẹp. Bảng rộng hơn thẻ thì cuộn ngang trong thẻ. */
+.la-table col:nth-child(1) { width: 96px; }
+.la-table col:nth-child(2) { width: 84px; }
+.la-table col:nth-child(3) { width: 20%; }
+.la-table col:nth-child(4) { width: 12%; }
+.la-table col:nth-child(6) { width: 250px; }
+.la-table.del col:nth-child(2) { width: auto; }
+.la-table.del col:nth-child(3) { width: 18%; }
+.la-table.del col:nth-child(4) { width: 110px; }
+.la-table.del col:nth-child(5) { width: 250px; }
+.la-review { margin: 0 0 12px; }
+.la-review .la-hint { margin: 0 0 4px; }
+.la-table tr.la-empty td { color: var(--faint); font-size: 12.5px; background: var(--surface); }
+
+/* ---------- 掲載商品リスト v2: 差分リスト (CONTRACT-v2 §7) ---------- */
+/* Số đếm cạnh chú thích màu: 「追加 9 · 変更 46 · 削除 0 · 枝番のみ 2」. */
+.la-legend-counts { margin-left: 8px; color: var(--text); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+/* Nút cuộn ngang của bảng có cột B–AL (người dùng 2026-11-11): bám mép trên khi cuộn xuống, trên các mục của bảng. */
+.la-nav { position: sticky; top: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 6px; margin: -6px 0 8px; padding: 6px 0; background: var(--surface); }
+.la-nav button { min-width: 36px; padding: 3px 10px; border: 1px solid var(--border-strong, var(--border)); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 14px; line-height: 1.4; cursor: pointer; }
+.la-nav button:hover { background: var(--surface-2); }
+.la-nav button.la-nav-fields { font-size: 12.5px; font-weight: 600; }
+/* Bảng 10 cột như sheet 「出力_{セール指定コード}」: mã / DPT / 分類 / 追加変更 / 部門テーマ / メーカー／ブランド／産地 / リスト cố
+   định, 商品名 / 金額 theo tỉ lệ, 変更内容 lấy phần còn lại (rộng nhất); ô nhiều dòng (変更内容, リスト) giữ xuống dòng. */
+.la-table.diff { min-width: 1280px; }
+.la-table.diff col:nth-child(1) { width: 84px; }
+.la-table.diff col:nth-child(2) { width: 52px; }
+.la-table.diff col:nth-child(3) { width: 84px; }
+.la-table.diff col:nth-child(4) { width: 84px; }
+.la-table.diff col:nth-child(5) { width: 110px; }
+.la-table.diff col:nth-child(6) { width: 150px; }
+.la-table.diff col:nth-child(7) { width: 15%; }
+.la-table.diff col:nth-child(8) { width: 11%; }
+.la-table.diff col:nth-child(10) { width: 200px; }
+.la-table td.dpt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.la-table td.cls { font-size: 12.5px; }
+.la-table td.kind { white-space: nowrap; }
+.la-table td.pre { white-space: pre-line; }
+/* Mục 枝番のみ更新: chỉ để tham khảo, dòng để trắng như Excel. */
+.la-table tr.la-ref td { background: var(--surface); }
+/* Cột B–AL của List Excel (người dùng 2026-11-11): 37 cột sau các cột của bảng, độ rộng px đặt ở <col> (bảng cuộn ngang).
+   Tiêu đề và ô xuống dòng; ô giữ xuống dòng của dòng phụ 複1 / BM1; cột đầu (リスト番号) đứng yên khi cuộn ngang. */
+.la-table.with-fields th.la-xcol { white-space: normal; font-size: 12px; line-height: 1.3; }
+.la-table.with-fields td.la-xcol { white-space: pre-line; font-size: 12.5px; }
+.la-table.with-fields th:first-child, .la-table.with-fields td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--la-grid), inset 1px 0 0 var(--la-grid); }
+.la-table.with-fields tbody tr:not(.la-add):not(.la-change):not(.la-del) td:first-child { background: var(--surface); }
+/* Viền trái gộp của ô đứng yên để lộ 1–2px chữ của cột cuộn bên dưới: che bằng dải cùng nền. */
+.la-table.with-fields th:first-child::before, .la-table.with-fields td:first-child::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3px; width: 3px; background: inherit; }
+/* Mục trống: ô 「該当なし」 rộng cả bảng nên không đứng yên được — chữ trong ô đứng yên ở mép trái khi cuộn ngang. */
+.la-table.with-fields tr.la-empty td { position: relative; box-shadow: none; }
+.la-table.with-fields tr.la-empty td::before { content: none; }
+.la-table.with-fields .la-empty-text { position: sticky; left: 8px; display: inline-block; }
+/* Bảng DPT・分類別まとめ (sheet thứ hai), gói được, mở sẵn. */
+.la-dpt { margin: 4px 0 18px; }
+.la-dpt > summary { width: fit-content; margin-bottom: 6px; cursor: pointer; font-size: 14px; font-weight: 700; }
+.la-dpt > summary:hover { color: var(--accent); }
+.la-dpt-table { min-width: 520px; border-collapse: collapse; color: var(--text); font-size: 13px; line-height: 1.45; }
+.la-dpt-table th, .la-dpt-table td { padding: 4px 10px; border: 1px solid var(--la-grid); text-align: left; white-space: nowrap; }
+.la-dpt-table th { background: var(--la-head); font-weight: 700; }
+.la-dpt-table td.no { font-variant-numeric: tabular-nums; }
+.la-dpt-table .num { min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+.la-dpt-table tfoot td { background: var(--la-head); font-weight: 700; }
+/* v2b: hàng tab 「差分リスト」 + 3 bản (CONTRACT-v2b-editions.md) dùng lại .la-tabs của kết quả cũ; vạch mảnh tách tab bảng
+   chung với các tab bản. */
+.la-tab-sep { flex: none; align-self: stretch; width: 1px; margin: 6px 3px; background: var(--border); }
+
+/* ---------- 掲載商品リスト: mục con 「Lượt chia mới」 ở thanh bên (Sidebar.jsx) ---------- */
+.nav-item.nav-sub { padding-left: 22px; font-size: 13.5px; }
+
+/* 「Chọn chức năng」 (2026-11-13): thẻ chức năng trong ô gõ và trong tin nhắn đã gửi. */
+.feature-chip { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.feature-chip .file-chip-icon { background: var(--accent); color: #fff; }
+
+/* Cây menu (2026-11-13): nhóm hệ (York / 万代 / 掲載商品リスト), mục con chỉ hiện khi rê chuột vào nhóm hoặc Tab tới.
+   Nhóm đã rê vào (.open, Sidebar.jsx) giữ mở tới khi chuột rời cả vùng menu, để menu không dồn lên dưới con trỏ. */
+.nav-tree { display: flex; flex-direction: column; }
+.nav-tree + .nav-tree { margin-top: 2px; }
+.nav-item.nav-group { font-weight: 600; }
+.nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-caret { flex: none; margin-left: auto; color: var(--faint); transition: transform 0.15s ease; }
+.nav-subs { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.18s ease; }
+.nav-subs-inner { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow: hidden; }
+.nav-tree.open .nav-subs, .nav-tree:has(:focus-visible) .nav-subs { grid-template-rows: 1fr; }
+.nav-tree.open .nav-caret, .nav-tree:has(:focus-visible) .nav-caret { transform: rotate(90deg); }
+.nav-subs-inner .nav-item.nav-sub { font-weight: 500; }
+.nav-subs-inner > :first-child { margin-top: 2px; }
+@media (hover: none) {
+  .nav-subs { grid-template-rows: 1fr; }
+  .nav-caret { display: none; }
+}
+
+/* Cửa hàng đọc của 掲載商品リスト (người dùng 2026-11-27): nút ở thanh nút ô soạn, dòng của lượt, hộp chọn theo bản. */
+.la-stores-btn { margin-left: 6px; padding: 5px 11px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.la-stores-btn.has-off { color: var(--text); }
+.la-stores-btn.warn { color: var(--warn); }
+.la-run-stores { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.la-run-stores .icon { flex: none; }
+.la-stores { display: flex; flex-direction: column; gap: 12px; }
+.la-stores > .la-hint { margin: 0; }
+.la-store-group { padding: 10px 12px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.la-store-group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.la-store-group-head.sub { margin: 10px 0 6px; font-weight: 500; font-size: 13px; color: var(--muted); }
+.la-store-group-count { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.la-store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 4px 8px; }
+.la-store { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 8px; font-size: 13px; cursor: pointer; min-width: 0; }
+.la-store:hover { background: var(--hover); }
+.la-store-code { font-variant-numeric: tabular-nums; color: var(--muted); }
+.la-store-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.la-store.off .la-store-code, .la-store.off .la-store-name { color: var(--faint); text-decoration: line-through; }
+.la-store input, .la-store-group-head input { margin: 0; accent-color: var(--accent); }
+.la-stores-foot { position: sticky; bottom: -20px; display: flex; flex-direction: column; gap: 8px; margin: 0 -20px -20px; padding: 12px 20px 16px; border-top: 1px solid var(--border); background: var(--bg); }
+.la-stores-summary { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); }
+.la-stores-summary strong { color: var(--text); }
+.la-stores-summary .warn { color: var(--warn); }
+.la-stores-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.la-stores-actions .spacer { flex: 1; }

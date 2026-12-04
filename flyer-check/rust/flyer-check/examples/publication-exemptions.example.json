@@ -1,0 +1,19 @@
+{
+  "publication_exemptions": [
+    {
+      "exemption_id": "0815-campaign-sample",
+      "match": {
+        "canonical_name": "キャンペーン商品"
+      },
+      "scope": {
+        "issue": "0815",
+        "edition": "A/日常型版",
+        "pages": [1]
+      },
+      "reason": "Approved publication outside the promotional product List",
+      "approved_by": "business-owner@example.com",
+      "approved_at": "2026-08-01T00:00:00Z",
+      "expires_at": "2026-08-31T23:59:59Z"
+    }
+  ]
+}

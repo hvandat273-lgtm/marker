@@ -1,0 +1,6 @@
+# Build offline bằng thư viện đã kèm sẵn của flyer-check (chỉ đọc, không sửa): không cần mạng.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "../flyer-check/rust/flyer-check/vendor"

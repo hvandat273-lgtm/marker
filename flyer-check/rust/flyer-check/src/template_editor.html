@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>Phân vùng kiểm tra tờ rơi</title>
+<style>body{font:15px system-ui;margin:16px;background:#f5f6fa}header{position:sticky;top:0;background:white;padding:12px;z-index:2}button,select,input{padding:8px;margin:3px}svg{width:100%;background:white;touch-action:none}rect{cursor:pointer}#text{white-space:pre-wrap;max-height:90px;overflow:auto}#status{color:#8b341b}</style>
+<header><strong id="source"></strong><p>Chọn vùng để phân loại. Kéo chuột trên khoảng trống để thêm vùng. Tách rõ từng sản phẩm; vùng khuyến mãi nhiều món cần kiểm tra riêng.</p>
+Trang <select id="page"></select><select id="kind"><option value="product">Sản phẩm</option><option value="banner">Banner</option><option value="footer">Chú thích / footer</option><option value="coupon">Coupon</option><option value="other">Nội dung khác</option></select>
+<button id="classify">Gán loại</button><button id="remove">Xóa khung đang chọn</button>
+<input id="reviewer" placeholder="Người xác nhận vùng"><button id="save">Xuất template đã kiểm tra</button>
+<div id="status"></div><div id="text"></div></header><svg id="canvas"></svg>
+<script id="data" type="application/json">__DATA__</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), ns='http://www.w3.org/2000/svg';
+const el=id=>document.getElementById(id), canvas=el('canvas');let selected=-1,start=null;
+el('source').textContent=data.source+' | SHA256 '+data.sha256;
+data.pages.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.number;el('page').append(o)});
+const page=()=>data.pages[Number(el('page').value)];
+function node(tag,attrs){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n}
+function draw(){const p=page();canvas.replaceChildren();canvas.setAttribute('viewBox',`0 0 ${p.width} ${p.height}`);canvas.append(node('image',{href:'data:image/png;base64,'+p.image,width:p.width,height:p.height}));
+p.regions.forEach((r,i)=>{const b=r.bbox;const n=node('rect',{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:i===selected?'#ffffff40':'transparent',stroke:r.kind==='unclassified'?'#df8600':r.kind==='product'?'#1674cb':'#228544','stroke-width':i===selected?3:1});n.addEventListener('pointerdown',e=>{e.stopPropagation();selected=i;el('text').textContent=r.text||'';draw()});canvas.append(n)});
+el('status').textContent='Còn '+data.pages.reduce((n,p)=>n+p.regions.filter(r=>r.kind==='unclassified').length,0)+' vùng chưa phân loại. Kiểm tra cả phần nội dung ngoài các khung.';}
+el('page').onchange=()=>{selected=-1;draw()};
+el('classify').onclick=()=>{if(selected>=0){page().regions[selected].kind=el('kind').value;draw()}};
+el('remove').onclick=()=>{if(selected>=0){page().regions.splice(selected,1);selected=-1;draw()}};
+function point(e){const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(canvas.getScreenCTM().inverse())}
+canvas.onpointerdown=e=>{start=point(e);canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerup=e=>{if(!start)return;const end=point(e),p=page();const b=[Math.max(0,Math.min(start.x,end.x)),Math.max(0,Math.min(start.y,end.y)),Math.min(p.width,Math.max(start.x,end.x)),Math.min(p.height,Math.max(start.y,end.y))];start=null;if(b[2]-b[0]>3&&b[3]-b[1]>3){p.regions.push({bbox:b,kind:'unclassified',text:''});selected=p.regions.length-1;draw()}};
+el('save').onclick=()=>{const reviewer=el('reviewer').value.trim();if(!reviewer){alert('Điền người xác nhận thực tế.');return}if(data.pages.some(p=>p.regions.some(r=>r.kind==='unclassified'))){alert('Còn vùng chưa phân loại.');return}
+const pages={},now=new Date().toISOString();for(const p of data.pages){pages[p.number]={product_cells:[],non_product_zones:[]};p.regions.forEach((r,i)=>{if(r.kind==='product')pages[p.number].product_cells.push({slot_id:`p${p.number}-s${i+1}`,bbox:r.bbox,expected_occurrences:1});else pages[p.number].non_product_zones.push({zone_id:`p${p.number}-n${i+1}`,bbox:r.bbox,kind:r.kind,approved_by:reviewer,approved_at:now})})}
+const template={schema_version:2,source_sha256:data.sha256,source_file:data.source,editions:{[data.edition]:{pages}}};const url=URL.createObjectURL(new Blob([JSON.stringify(template,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='flyer-template-v2.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};draw();
+</script></html>

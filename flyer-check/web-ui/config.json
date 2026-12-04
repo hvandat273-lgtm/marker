@@ -1,0 +1,106 @@
+{
+  "port": 3939,
+  "dataDir": "D:\\flyer-check-data",
+  "maxParallelJobs": 3,
+  "defaultModel": "claude-opus-5-5",
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "label": "Opus 5.5",
+      "hint": {
+        "vi": "Chính xác nhất, dùng cho kiểm tra nghiệp vụ",
+        "ja": "最も正確。業務チェック向け"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "label": "Sonnet 5.5",
+      "hint": {
+        "vi": "Nhanh hơn, chi phí thấp hơn",
+        "ja": "より速く、低コスト"
+      }
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "label": "GPT-6.1 Sol (thử nghiệm)",
+      "provider": "codex",
+      "hint": {
+        "vi": "Model GPT chạy qua Codex CLI — thử nghiệm, để so với Claude",
+        "ja": "Codex CLI経由のGPTモデル — 試験運用（Claudeとの比較用）"
+      }
+    },
+    {
+      "id": "gemini-3.8-flash-high",
+      "label": "Gemini 3.8 Flash High (thử nghiệm)",
+      "provider": "agy",
+      "hint": {
+        "vi": "Model Gemini chạy qua Antigravity CLI — thử nghiệm, để so với Claude",
+        "ja": "Antigravity CLI経由のGeminiモデル — 試験運用（Claudeとの比較用）"
+      }
+    }
+  ],
+  "codexPath": "D:\\flyer-check\\env\\codex-0.160.1\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+  "agyPath": "C:\\Users\\Admin\\AppData\\Local\\agy\\bin\\agy.exe",
+  "efforts": [
+    "medium",
+    "high",
+    "xhigh"
+  ],
+  "defaultEffort": "high",
+  "presets": [
+    {
+      "file": "PROMPT-flyer-business-check.md",
+      "label": "Kiểm tra tờ rơi theo nghiệp vụ",
+      "text": "kiểm tra tờ rơi theo nghiệp vụ @{file}"
+    },
+    {
+      "file": "PROMPT-チラシ業務総合チェック.md",
+      "label": "チラシ業務総合チェック",
+      "text": "チラシを業務チェックしてください @{file}"
+    },
+    {
+      "file": "PROMPT-list-tich-luy.md",
+      "label": "Kiểm tờ rơi với List đã lưu theo kỳ",
+      "text": "kiểm tra tờ rơi theo nghiệp vụ, dùng List đã lưu của kỳ + List mới @{file}"
+    },
+    {
+      "file": "PROMPT-List蓄積チェック.md",
+      "label": "保存済みListでチラシチェック",
+      "text": "号ごとの保存済みListと新しいListでチラシを業務チェックしてください @{file}"
+    },
+    {
+      "file": "PROMPT-shusei-check.md",
+      "label": "Kiểm tờ rơi với 修正リスト",
+      "text": "kiểm tờ rơi 万代 với 修正リスト @{file}",
+      "screen": "shusei"
+    },
+    {
+      "file": "PROMPT-修正リストチェック.md",
+      "label": "修正リストチェック",
+      "text": "修正リストでチラシをチェックしてください @{file}",
+      "screen": "shusei"
+    },
+    {
+      "file": "PROMPT-shusei-list-db.md",
+      "label": "Kiểm tờ rơi với List đã lưu theo tuần",
+      "text": "kiểm tờ rơi 万代, dùng List đã lưu của tuần + 修正リスト mới @{file}",
+      "screen": "shusei"
+    },
+    {
+      "file": "PROMPT-修正リスト蓄積チェック.md",
+      "label": "保存済み修正リストでチラシチェック",
+      "text": "週ごとの保存済み修正リストと新しい修正リストでチラシをチェックしてください @{file}",
+      "screen": "shusei"
+    }
+  ],
+  "promptDirs": [
+    "D:\\mandai-system\\prompts"
+  ],
+  "resultDirs": [
+    "D:\\mandai-system\\結果"
+  ],
+  "promptPairs": {
+    "PROMPT-shusei-check.md": "PROMPT-修正リストチェック.md",
+    "PROMPT-shusei-list-db.md": "PROMPT-修正リスト蓄積チェック.md"
+  }
+}

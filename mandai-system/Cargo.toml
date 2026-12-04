@@ -1,0 +1,13 @@
+# Hệ kiểm tờ rơi 万代 với 修正リスト (SIMA) — thư mục riêng, exe riêng, kết quả riêng.
+# Dùng code flyer-check (D:\flyer-check\rust\flyer-check) như thư viện CHỈ ĐỌC: đọc PDF qua ODL,
+# đọc tờ rơi, reconcile. Không sửa file nào của flyer-check. Kế hoạch và luật: PLAN.md
+[package]
+name = "shusei-check"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+flyer-check = { path = "../flyer-check/rust/flyer-check" }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+regex = "1.13.1"
+serde_json = { version = "1.0.151", features = ["preserve_order", "float_roundtrip"] }

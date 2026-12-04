@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marker 3D</title>
+<meta name="description" content="Marker エコシステム 3Dガイド / Sơ đồ 3D hệ sinh thái Marker">
+<meta name="theme-color" content="#e6ecf8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="d2"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">Marker</span>
+    <span class="sub" id="subtitle" data-i18n="subtitle"></span>
+  </div>
+  <div class="tools">
+    <div class="seg view" role="group" data-tip="view">
+      <button type="button" data-view="3d">3D</button>
+      <button type="button" data-view="2d">2D</button>
+    </div>
+    <button id="btnAuto" class="pill" type="button" aria-pressed="true">
+      <span class="ico" aria-hidden="true"></span><span data-i18n="auto"></span>
+    </button>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="vi">Tiếng Việt</button>
+    </div>
+    <button id="btnFull" class="icon" type="button" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="systems" id="nav" aria-label="Systems"></nav>
+
+<section class="caption" id="caption" aria-live="polite">
+  <div class="cap-head">
+    <span class="chip sys" id="capSys"></span>
+    <span class="chip role" id="capRole"></span>
+    <span class="count" id="capCount"></span>
+  </div>
+  <h2 id="capTitle"></h2>
+  <p id="capBody"></p>
+  <div class="legend" id="capLegend"></div>
+  <div class="cap-foot">
+    <div class="dots" id="capDots"></div>
+    <div class="ctl">
+      <button id="btnPrev" type="button" class="nav-btn"><span aria-hidden="true">←</span><span data-i18n="prev"></span></button>
+      <button id="btnNext" type="button" class="nav-btn primary"><span data-i18n="next"></span><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="capBar"></i></div>
+</section>
+
+<div class="d2-zoom">
+  <button id="zoomFit" type="button" data-tip="zoomFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button>
+  <button id="zoomIn" type="button" data-tip="zoomIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="zoomOut" type="button" data-tip="zoomOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+</div>
+
+<p class="hint" id="hint" data-i18n="hint"></p>
+<div class="nogl" id="nogl" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

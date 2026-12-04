@@ -1,0 +1,16 @@
+{
+  "_ghi_chu": "Codex CLI thay phần phán đoán heuristic của máy (PLAN-codex-machine-judge.md). mode: off | sync. compare_model: model chạy song song để so sánh, chỉ ghi bảng 内部データ/machine-judge/compare.md, không chạm báo cáo; null = tắt. Người dùng chốt 2026-10-03: chỉ dùng gpt-6-luna, không dùng astra. 2026-10-06: đổi sang gpt-6.1-sol (cần Codex CLI >= 0.160.1, khoá codex trỏ bản cài riêng ở env\\codex-0.160.1; bản 0.155.1 của app desktop bị server từ chối 6.1-sol). Hoàn tác: backup\\20261006_codex-6.1-sol. 2026-10-06 (chiều): người dùng đổi sang gpt-6-sol (vẫn dùng CLI 0.160.1); hoàn tác: backup\\20261006g_codex-6-sol. 2026-10-07: tài khoản Codex đổi sang ChatGPT Free (hvandat273@gmail.com), gpt-6-sol bị từ chối với tài khoản ChatGPT ('not supported when using Codex with a ChatGPT account') → đổi lại gpt-6-luna (tài khoản Free dùng được, đã thử thật). Hoàn tác: backup\\20261007_chuyen-sang-luna. transport: https (mặc định, nhanh hơn) | websocket (mặc định cũ của Codex); chỉ đổi đường truyền, không đổi kết quả. service_tier: priority = Fast (người dùng chốt 2026-10-03, có thể tốn mức dùng hơn) | default.",
+  "mode": "sync",
+  "codex": "D:\\flyer-check\\env\\codex-0.160.1\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "compare_model": null,
+  "compare_effort": "high",
+  "scope": ["labels", "identity"],
+  "workers": 8,
+  "batch": 8,
+  "timeout_s": 300,
+  "image_max_px": 1600,
+  "transport": "https",
+  "service_tier": "priority"
+}

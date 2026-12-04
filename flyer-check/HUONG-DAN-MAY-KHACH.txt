@@ -1,0 +1,109 @@
+HE THONG KIEM TRA TO ROI — CHAY TRUC TIEP TU THU MUC NAY
+=========================================================
+
+Thu muc nay tu chua moi truong: Java 21, Rust va Maven deu nam ben trong.
+May tinh KHONG can cai Java, Rust, Maven, Python hay Visual Studio.
+
+1. Chuan bi mot lan
+-------------------
+
+- Giai nen NGUYEN thu muc ra o dia bat ky, vi du D:\flyer-check
+  Duong dan khong dau tieng Viet. Duong dan co dau cach thi van chay duoc.
+- Cai VSCode va tien ich AI ban dung (Claude Code hoac Codex), dang nhap tai khoan.
+- Mo thu muc nay bang VSCode: File > Open Folder.
+  AI tu doc CLAUDE.md va biet cach chay.
+
+2. Kiem tra moi truong
+----------------------
+
+Mo terminal trong VSCode va chay:
+
+  env\setup-env.cmd
+
+Phai thay dong [OK] cung voi phien ban cargo va java.
+
+3. Chay kiem tra to roi
+-----------------------
+
+Trong khung chat AI cua VSCode, go:
+
+  kiem tra to roi theo nghiep vu @PROMPT-flyer-business-check.md
+
+Ban tieng Nhat: PROMPT-チラシ業務総合チェック.md
+AI se tu goi chuong trinh, tu doc PDF va ghi bao cao ra thu muc ket qua.
+
+Chuong trinh nam tai:  rust\flyer-check\target\release\flyer-check.exe
+Chay thu mot lenh:     rust\flyer-check\target\release\flyer-check.exe --help
+
+4. Khi can sua ma nguon roi build lai
+-------------------------------------
+
+  call env\setup-env.cmd
+  cd rust\flyer-check
+  cargo build --release --offline
+
+Phan Java (OpenDataLoader):
+
+  call env\setup-env.cmd
+  cd java
+  mvn -o -DskipTests package
+
+Ca hai deu chay duoc khi may khong co mang.
+
+5. Luu y
+--------
+
+- Phai chay "call env\setup-env.cmd" trong CUNG mot cua so terminal truoc khi
+  dung cargo hoac mvn. Script chi doi PATH cua phien do, khong sua PATH cua may.
+- Khong xoa cac thu muc: env, runtime, tmp\toolchains, rust\flyer-check\vendor.
+  Do la moi truong, xoa la khong chay hoac khong build duoc nua.
+- File libunwind.dll canh flyer-check.exe la bat buoc cho ban exe build lai.
+
+6. Chay bang ung dung Marker (khong can mo VSCode)
+--------------------------------------------------
+
+Cai ung dung: chay Marker-Setup-<phien ban>.exe (khong can quyen admin).
+Neu Windows bao "Unknown publisher": bam "More info" -> "Run anyway".
+Ung dung cai rieng, thu muc nay van giu nguyen cho cu.
+
+Lan mo dau tien, ung dung hoi thu muc he thong: chon CHINH thu muc nay (thu muc
+co CLAUDE.md). Doi thu muc sau: nhan Alt -> Tep -> "Doi thu muc flyer-check...",
+hoac nut "Doi" o cuoi thanh ben trai.
+
+Khong muon cai: nhap dup start-web-ui.cmd, giao dien mo trong trinh duyet
+http://localhost:3939 (cua so den phai de mo trong luc dung).
+
+Cach dung (ca hai kieu nhu nhau):
+
+- Keo tha cac PDF List (....号YO....pdf) va PDF to roi (<ky>_<A|B>_<版>_....pdf)
+  vao o chat, bam mot mau yeu cau (vd "Kiem tra to roi theo nghiep vu"), bam gui.
+  Giu nguyen ten file goc: chuong trinh phan loai List / to roi theo ten file.
+- Nut "Prompt" trong o chat: chon prompt nghiep vu co san (doc tu cac file
+  PROMPT-*.md trong thu muc nay; them file PROMPT moi la tu hien).
+- Nut VI / JA trong o chat: doi ngon ngu giao dien, danh sach prompt, va Claude
+  tra loi + viet bao cao bang ngon ngu do (--lang vi / --lang ja).
+- Projects (thanh ben trai): tao project cho moi ky to roi. Chat trong project
+  thi bao cao .md duoc tu luu ban sao vao project (xem lai duoc ca khi thu muc
+  ket qua tren Desktop da xoa). Them .md thu cong bang nut "Them .md".
+  Chuyen hoi thoai cu vao project: o chon project o goc tren ben phai.
+  Khi chat trong project, Claude biet cac bao cao da luu de doi chieu khi can.
+- Chon model o goc duoi ben phai o chat (Opus 5.5 / Sonnet 5.5) va muc effort
+  (medium / high / xhigh; chi hien muc ma Claude CLI ho tro cho model do).
+  Doi model giua hoi thoai van duoc, Claude nho noi dung cac luot truoc.
+- Ket qua van ghi ra Desktop\チラシ点検結果\... nhu khi chay trong VSCode.
+  The "Ket qua kiem tra" trong chat co nut xem bao cao, mo PDF chu thich,
+  xem anh cat va "Mo thu muc".
+- Neu Claude muon chay lenh ngoai quy trinh (vd xoa file), giao dien hien hop
+  "Cho phep / Tu choi". Cac buoc cua quy trinh (flyer-check.exe, cargo build,
+  ghi ai-review.json) duoc cho phep tu dong.
+- Nut vuong o o chat de dung Claude giua chung.
+- Moi luc chi chay 1 job; job gui sau se hien "Dang cho luot".
+
+Lich su hoi thoai + file da tai len: %APPDATA%\Marker\data (ung dung),
+hoac web-ui\data (start-web-ui.cmd).
+Danh sach model / mau yeu cau: sua config.json
+  - ung dung: %LOCALAPPDATA%\Programs\Marker\resources\app\config.json
+  - start-web-ui.cmd: web-ui\config.json
+Khong xoa (neu dung start-web-ui.cmd): env\node, web-ui\node_modules, web-ui\client\dist.
+Build lai bo cai ung dung: cd web-ui && npm install && npm run dist
+  -> web-ui\dist-desktop\Marker-Setup-<phien ban>.exe (xem web-ui\README.md).
